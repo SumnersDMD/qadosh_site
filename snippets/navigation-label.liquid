@@ -1,0 +1,11 @@
+{% doc %}
+  Displays the storefront label for a menu link.
+  @param {object} item - Shopify navigation link
+  @example
+  {% render 'navigation-label', item: link %}
+{% enddoc %}
+{%- if item.title == 'Catalog' -%}
+  {{- 'actions.shop' | t | escape -}}
+{%- else -%}
+  {{- item.title | escape -}}
+{%- endif -%}
